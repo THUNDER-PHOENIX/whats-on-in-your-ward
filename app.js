@@ -502,6 +502,8 @@ async function refresh() {
   render();
 }
 
+window.__boardRefresh = refresh;
+
 ['q', 'cat', 'area'].forEach(id => $('#' + id).addEventListener('input', render));
 $('#list').addEventListener('click', ev => {
   if (ev.target.closest('[data-clear]')) {

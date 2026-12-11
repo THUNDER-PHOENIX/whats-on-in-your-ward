@@ -133,3 +133,21 @@ button.primary:disabled{opacity:.6;transform:none;box-shadow:none;cursor:progres
 .views{width:100%;justify-content:center}
 .mapbox iframe.map{height:180px}
 }
+
+/* ---- top bar + in-site admin ---- */
+.topbar{display:flex;justify-content:flex-end;margin:0 0 6px}
+#admin{padding-top:4px}
+.admin-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 10px}
+.admin-head h2{margin:0;font-size:1.5rem}
+.note{color:var(--muted);font-size:.93rem;margin:0 0 10px}
+.sub{font-size:1.1rem;margin:26px 0 4px}
+#admin .item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;animation:rise .3s ease both}
+#admin .item h3{margin:0 0 4px;font-size:1.05rem}
+#admin .item p{margin:0 0 6px}
+#admin .item button{margin-right:8px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-weight:600;cursor:pointer}
+#admin .item button:hover{border-color:var(--ink)}
+.danger{border-color:#e63e6d;color:#e63e6d;font-weight:700;background:var(--card)}
+.danger:hover{background:color-mix(in srgb,#e63e6d 10%,transparent)}
+#aGate input{min-width:180px}
+#aMsg{font-weight:600;min-height:1.2em}
+#aMsg.ok{color:#1fa38a}#aMsg.err{color:#e63e6d}

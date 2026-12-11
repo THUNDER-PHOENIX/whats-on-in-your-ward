@@ -13,6 +13,10 @@
 <body>
 <canvas id="fx" aria-hidden="true"></canvas>
 <main>
+  <div class="topbar">
+    <button type="button" class="linkish" id="openAdmin">Admin</button>
+  </div>
+  <div id="board">
   <div class="bunting" id="bunting" aria-hidden="true"></div>
   <h1><span style="--w:0">What’s</span> <span style="--w:1">on</span> <span style="--w:2">in</span> <span style="--w:3">your</span> <span style="--w:4">ward</span></h1>
   <p class="lead">Festivals, markets, prayers, matches and meetings, all in one place.</p>
@@ -37,6 +41,21 @@
   </div>
   <div id="cal" hidden></div>
   <div id="list" aria-live="polite"></div>
+  </div>
+
+  <section id="admin" hidden>
+    <div class="admin-head">
+      <h2>Approve events</h2>
+      <button type="button" class="linkish" id="closeAdmin">Back to the board</button>
+    </div>
+    <p class="note" id="aMode"></p>
+    <p id="aGate"><input id="aKey" type="password" placeholder="Admin passcode" aria-label="Admin passcode"> <button id="aGo">Load pending events</button></p>
+    <p id="aMsg" role="status"></p>
+    <div id="aList"></div>
+    <h3 class="sub">Live on the board</h3>
+    <div id="aLive"></div>
+    <p><button class="danger" id="aClear">Clear all events</button></p>
+  </section>
 </main>
 
 <dialog id="dlg">
@@ -64,6 +83,7 @@
 </dialog>
 <script src="./config.js"></script>
 <script src="./app.js" defer></script>
+<script src="./admin.js" defer></script>
 <div id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
