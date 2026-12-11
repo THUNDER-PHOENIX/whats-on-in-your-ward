@@ -11,14 +11,23 @@
 
   let client = null;
   let user = null;
+  let token = null;
   let hasUserCol = false;
   let mode = 'login';
 
   const BoardAuth = {
     getUser: () => user,
+    token: () => token,
     hasUserColumn: () => hasUserCol,
     needsSignIn: () => LIVE && hasUserCol,
     open: m => openDialog(m || 'login'),
+    // Headers carrying the signed-in person's token, so the database knows who
+    // is asking. Falls back to the publishable key when nobody is signed in.
+    headers: () => ({
+      apikey: CFG.supabaseAnonKey,
+      Authorization: 'Bearer ' + (token || CFG.supabaseAnonKey),
+      'Content-Type': 'application/json',
+    }),
   };
   window.BoardAuth = BoardAuth;
 
@@ -49,6 +58,7 @@
       $('#logoutBtn').onclick = async () => {
         await client.auth.signOut();
         user = null;
+        token = null;
         renderHeader();
         hideMine();
         if (window.__boardRefresh) window.__boardRefresh();
@@ -90,11 +100,13 @@
           return;
         }
         user = data.user;
+        token = data.session ? data.session.access_token : null;
         sayAuth('Account created.', 'ok');
       } else {
         const { data, error } = await client.auth.signInWithPassword({ email, password });
         if (error) throw error;
         user = data.user;
+        token = data.session ? data.session.access_token : null;
       }
       $('#authDlg').close();
       renderHeader();
@@ -129,7 +141,7 @@
     $('#mineNote').textContent = 'Everything you have sent in, waiting or live.';
     list.innerHTML = '<p class="note">Loading...</p>';
     try {
-      const res = await fetch(`${base()}/events?select=*&user_id=eq.${encodeURIComponent(user.id)}&order=starts_at.asc`, { headers: head() });
+      const res = await fetch(`${base()}/events?select=*&user_id=eq.${encodeURIComponent(user.id)}&order=starts_at.asc`, { headers: BoardAuth.headers() });
       const rows = res.ok ? await res.json() : [];
       list.innerHTML = rows.length ? rows.map(e => `<article class="ev ${e.status === 'pending' ? 'pending' : ''}" data-cat="${esc(String(e.category).toLowerCase())}">
         <div class="stub"><span>${new Date(e.starts_at).toLocaleString([], {month: 'short'})}</span><b>${new Date(e.starts_at).getDate()}</b><span>${new Date(e.starts_at).toLocaleString([], {weekday: 'short'})}</span></div>
@@ -161,10 +173,12 @@
     try {
       const { data } = await client.auth.getSession();
       user = data && data.session ? data.session.user : null;
-    } catch { user = null; }
+      token = data && data.session ? data.session.access_token : null;
+    } catch { user = null; token = null; }
     renderHeader();
     client.auth.onAuthStateChange((_evt, session) => {
       user = session ? session.user : null;
+      token = session ? session.access_token : null;
       renderHeader();
     });
     await probeUserColumn();

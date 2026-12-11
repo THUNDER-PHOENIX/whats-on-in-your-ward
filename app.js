@@ -537,9 +537,10 @@ $('#f').onsubmit = async ev => {
   btn.disabled = true;
   try {
     if (LIVE) {
+      const authHead = window.BoardAuth && window.BoardAuth.headers ? window.BoardAuth.headers() : HEAD;
       const res = await fetch(`${API}/events`, {
         method: 'POST',
-        headers: { ...HEAD, Prefer: 'return=minimal' },
+        headers: { ...authHead, Prefer: 'return=minimal' },
         body: JSON.stringify({ ...e, status: 'pending', ...(me ? { user_id: me.id } : {}) }),
       });
       if (!res.ok) throw new Error('submit returned ' + res.status);
