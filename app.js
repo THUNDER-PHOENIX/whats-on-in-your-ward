@@ -299,7 +299,7 @@ async function showMap(e, box) {
       <p class="map-note">Approximate area: ${esc(hit.name || place)}</p>`;
     box.dataset.loaded = '1';
   } catch (err) {
-    console.error('map failed', err);
+    console.warn('map not found for this venue', err && err.message);
     box.innerHTML = `<p class="map-note">The map could not be found for this venue. <a href="https://www.openstreetmap.org/search?query=${encodeURIComponent(place)}" target="_blank" rel="noopener">Open it on a map instead</a>.</p>`;
     box.dataset.loaded = '1';
   }
