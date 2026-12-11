@@ -159,6 +159,8 @@
   function hideMine() {
     const sec = $('#mine');
     if (sec) sec.hidden = true;
+    const list = $('#mineList');
+    if (list) list.innerHTML = '';
     const board = $('#board');
     if (board) board.hidden = false;
   }
