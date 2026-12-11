@@ -7,6 +7,6 @@
 // here. Both are public values that ship inside this page by design; the anon
 // key can only read published events and add new ones (see supabase-setup.sql).
 window.EVENT_BOARD = {
-  supabaseUrl: '',
-  supabaseAnonKey: '',
+  supabaseUrl: 'https://owxfeagmmgaxlloqcrfl.supabase.co',
+  supabaseAnonKey: 'sb_publishable_YJR_x4pK_kSrF7UrPmssFA_aLGBQ_5W',
 };
