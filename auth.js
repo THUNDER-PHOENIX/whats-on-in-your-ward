@@ -80,6 +80,7 @@
     $('#authSubmit').textContent = mode === 'signup' ? 'Sign up' : 'Log in';
     $('#authSwitch').textContent = mode === 'signup' ? 'Already have an account? Log in' : 'New here? Create an account';
     $('#authForm [name=password]').setAttribute('autocomplete', mode === 'signup' ? 'new-password' : 'current-password');
+    $('#authForm').reset();
     sayAuth('', '');
     dlg.showModal();
   }
