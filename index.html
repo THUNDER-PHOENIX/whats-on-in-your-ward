@@ -14,6 +14,7 @@
 <canvas id="fx" aria-hidden="true"></canvas>
 <main>
   <div class="topbar">
+    <div id="userArea" class="user-area"></div>
     <button type="button" class="linkish" id="openAdmin">Admin</button>
   </div>
   <div id="board">
@@ -42,6 +43,15 @@
   <div id="cal" hidden></div>
   <div id="list" aria-live="polite"></div>
   </div>
+
+  <section id="mine" hidden>
+    <div class="admin-head">
+      <h2>My submissions</h2>
+      <button type="button" class="linkish" id="mineBack">Back to the board</button>
+    </div>
+    <p class="note" id="mineNote"></p>
+    <div id="mineList"></div>
+  </section>
 
   <section id="admin" hidden>
     <div class="admin-head">
@@ -81,9 +91,24 @@
     </div>
   </form>
 </dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="./config.js"></script>
 <script src="./app.js" defer></script>
 <script src="./admin.js" defer></script>
+<script src="./auth.js" defer></script>
+<dialog id="authDlg">
+  <form id="authForm">
+    <h2 id="authTitle">Log in</h2>
+    <label>Email <input name="email" type="email" required autocomplete="email" maxlength="120"></label>
+    <label>Password <input name="password" type="password" required minlength="6" autocomplete="current-password" maxlength="72"></label>
+    <p id="authMsg" role="status"></p>
+    <div class="row">
+      <button type="button" id="authClose">Close</button>
+      <button class="primary" type="submit" id="authSubmit">Log in</button>
+    </div>
+    <p class="switch"><button type="button" class="linkish" id="authSwitch">New here? Create an account</button></p>
+  </form>
+</dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

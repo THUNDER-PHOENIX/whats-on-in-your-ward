@@ -27,9 +27,20 @@ drop policy if exists "anyone can read published events" on public.events;
 create policy "anyone can read published events" on public.events
   for select using (status = 'published');
 
+-- Accounts: tie a submission to the person who sent it.
+alter table public.events add column if not exists user_id uuid references auth.users(id) on delete set null;
+create index if not exists events_user_idx on public.events (user_id);
+
+-- A signed-in person can add a pending event as themselves, and read their own
+-- rows back (pending included) on the My submissions view.
 drop policy if exists "anyone can submit a pending event" on public.events;
-create policy "anyone can submit a pending event" on public.events
-  for insert with check (status = 'pending');
+drop policy if exists "signed in users can submit" on public.events;
+create policy "signed in users can submit" on public.events
+  for insert to authenticated with check (status = 'pending' and auth.uid() = user_id);
+
+drop policy if exists "read own submissions" on public.events;
+create policy "read own submissions" on public.events
+  for select to authenticated using (auth.uid() = user_id);
 
 create or replace function public.admin_pending(pass text)
 returns setof public.events

@@ -151,3 +151,12 @@ button.primary:disabled{opacity:.6;transform:none;box-shadow:none;cursor:progres
 #aGate input{min-width:180px}
 #aMsg{font-weight:600;min-height:1.2em}
 #aMsg.ok{color:#1fa38a}#aMsg.err{color:#e63e6d}
+
+/* ---- accounts ---- */
+.user-area{display:flex;gap:14px;align-items:center;font-size:.9rem}
+.user-area .who{font-weight:700;color:var(--ink);max-width:38vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#authDlg h2{margin:0 0 4px;font-size:1.3rem}
+#authMsg{font-weight:600;min-height:1.2em;margin:0}
+#authMsg.ok{color:#1fa38a}#authMsg.err{color:#e63e6d}
+.switch{margin:2px 0 0;font-size:.9rem}
+#mineList .ev{margin-bottom:14px}

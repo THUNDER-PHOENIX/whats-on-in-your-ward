@@ -527,6 +527,12 @@ $('#f').onsubmit = async ev => {
     say('Add a title, category, area and start time.', 'err');
     return;
   }
+  const me = window.BoardAuth && window.BoardAuth.getUser ? window.BoardAuth.getUser() : null;
+  if (window.BoardAuth && window.BoardAuth.needsSignIn && window.BoardAuth.needsSignIn() && !me) {
+    say('Log in first so the event is saved under your name.', 'err');
+    window.BoardAuth.open('login');
+    return;
+  }
   const btn = ev.target.querySelector('button.primary');
   btn.disabled = true;
   try {
@@ -534,7 +540,7 @@ $('#f').onsubmit = async ev => {
       const res = await fetch(`${API}/events`, {
         method: 'POST',
         headers: { ...HEAD, Prefer: 'return=minimal' },
-        body: JSON.stringify({ ...e, status: 'pending' }),
+        body: JSON.stringify({ ...e, status: 'pending', ...(me ? { user_id: me.id } : {}) }),
       });
       if (!res.ok) throw new Error('submit returned ' + res.status);
       const mine = readMine();
