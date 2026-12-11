@@ -31,6 +31,11 @@
 
   <p class="count" id="count" aria-live="polite"></p>
 
+  <div class="views" role="tablist" aria-label="View">
+    <button type="button" id="v-list" class="on" role="tab" aria-selected="true">List</button>
+    <button type="button" id="v-cal" role="tab" aria-selected="false">Calendar</button>
+  </div>
+  <div id="cal" hidden></div>
   <div id="list" aria-live="polite"></div>
 </main>
 
@@ -59,5 +64,6 @@
 </dialog>
 <script src="./config.js"></script>
 <script src="./app.js" defer></script>
+<div id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

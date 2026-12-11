@@ -9,4 +9,11 @@
 window.EVENT_BOARD = {
   supabaseUrl: 'https://owxfeagmmgaxlloqcrfl.supabase.co',
   supabaseAnonKey: 'sb_publishable_YJR_x4pK_kSrF7UrPmssFA_aLGBQ_5W',
+
+  // Only used to keep an event's map near this town instead of matching a place
+  // with the same name somewhere else in the world.
+  locality: 'Bengaluru, India',
+  localityLat: 12.88,
+  localityLon: 77.44,
+  mapRadiusKm: 25,
 };

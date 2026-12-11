@@ -68,6 +68,21 @@ grant execute on function public.admin_pending(text) to anon;
 grant execute on function public.admin_set_status(bigint, text, text) to anon;
 grant execute on function public.admin_delete(bigint, text) to anon;
 
+create or replace function public.admin_clear(pass text)
+returns integer
+language plpgsql security definer set search_path = public as $fn$
+declare n integer;
+begin
+  if pass is distinct from 'change-this-passcode' then
+    raise exception 'wrong passcode';
+  end if;
+  delete from public.events where status = 'published';
+  get diagnostics n = row_count;
+  return n;
+end $fn$;
+
+grant execute on function public.admin_clear(text) to anon;
+
 -- Starter events, only if the table is still empty.
 do $do$
 begin

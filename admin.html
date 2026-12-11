@@ -19,6 +19,8 @@ button:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(22,33,62,.12)
 .note{color:var(--muted);font-size:.93rem}
 .sub{font-size:1.1rem;margin:28px 0 2px}
 .ghost{background:transparent;border-style:dashed;font-weight:500}
+.danger{border-color:var(--err);color:var(--err);font-weight:700}
+.danger:hover{background:color-mix(in srgb,var(--err) 10%,transparent)}
 .ok{color:var(--ok)}.err{color:var(--err)}
 @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -33,7 +35,7 @@ button:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(22,33,62,.12)
   <div id="list"></div>
   <h2 class="sub">Live on the board</h2>
   <div id="live"></div>
-  <p><button class="ghost" id="reset">Clear demo submissions</button></p>
+  <p><button class="ghost" id="reset">Clear demo submissions</button> <button class="danger" id="clearAll" hidden>Clear all events</button></p>
 </main>
 <script src="./config.js"></script>
 <script>
@@ -160,10 +162,34 @@ $('#reset').onclick = () => {
   if (!LIVE) { writeStore({ added: [], deleted: [], nextId: 1000 }); load(); }
   else say('Clear submissions from the Supabase table editor instead.', 'err');
 };
+$('#clearAll').onclick = async () => {
+  const pass = $('#key').value.trim();
+  if (!pass) { say('Enter the passcode first.', 'err'); return; }
+  if (!confirm('Delete every published event from the board? This cannot be undone.')) return;
+  try {
+    let n;
+    try {
+      n = await rpc('admin_clear', { pass });
+    } catch (err) {
+      if (/wrong passcode/i.test(String(err.message || err))) throw err;
+      // Older database without admin_clear: delete the published rows one by one.
+      const rows = await (await fetch(`${API}/events?select=id&status=eq.published`, { headers: HEAD })).json();
+      for (const r of rows) await rpc('admin_delete', { event_id: Number(r.id), pass });
+      n = rows.length;
+    }
+    say('Removed ' + (typeof n === 'number' ? n : 0) + ' published events.', 'ok');
+    await load();
+  } catch (err) {
+    const m = String(err.message || err);
+    say(/wrong passcode/i.test(m) ? 'Wrong passcode.' : 'That did not go through. Try again.', 'err');
+  }
+};
 addEventListener('storage', ev => { if (!LIVE && ev.key === STORE) load(); });
 
 if (LIVE) {
   $('#mode').textContent = 'Connected to the shared event database. Enter the passcode you set in supabase-setup.sql.';
+  $('#clearAll').hidden = false;
+  $('#reset').hidden = true;
   load();
 } else {
   $('#mode').textContent = 'Demo mode: this page uses the same browser storage as the event board, so there is no passcode. Events submitted on this device appear here.';
