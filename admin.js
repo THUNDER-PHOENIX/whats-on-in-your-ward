@@ -50,7 +50,9 @@
   </div>`;
 
   function renderQueue(rows, pass) {
-    $('#aMsg').textContent = rows.length ? `${rows.length} waiting for approval.` : 'Nothing waiting. All caught up.';
+    const m = $('#aMsg');
+    m.className = '';
+    m.textContent = rows.length ? `${rows.length} waiting for approval.` : 'Nothing waiting. All caught up.';
     $('#aList').innerHTML = rows.map(e => row(e,
       `<button data-id="${esc(e.id)}" data-act="approve" data-pass="${esc(pass)}">Approve</button>
        <button data-id="${esc(e.id)}" data-act="delete" data-pass="${esc(pass)}">Delete</button>`)).join('');
