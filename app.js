@@ -543,7 +543,16 @@ $('#f').onsubmit = async ev => {
         headers: { ...authHead, Prefer: 'return=minimal' },
         body: JSON.stringify({ ...e, status: 'pending', ...(me ? { user_id: me.id } : {}) }),
       });
-      if (!res.ok) throw new Error('submit returned ' + res.status);
+      if (!res.ok) {
+        const body = await res.text();
+        const err = new Error(body || ('submit returned ' + res.status));
+        err.status = res.status;
+        try {
+          const j = JSON.parse(body);
+          err.detail = j.message || j.error_description || j.msg || '';
+        } catch { err.detail = ''; }
+        throw err;
+      }
       const mine = readMine();
       mine.push({ ...e, fp: fingerprint(e), submitted_at: new Date().toISOString() });
       writeMine(mine);
@@ -557,7 +566,17 @@ $('#f').onsubmit = async ev => {
     await refresh();
   } catch (err) {
     console.error(err);
-    say('Could not send it just now. Try again in a moment.', 'err');
+    const status = err && err.status;
+    if (status === 401 || status === 403) {
+      say('You are signed out or your session expired. Log in and send it again.', 'err');
+      if (window.BoardAuth) window.BoardAuth.open('login');
+    } else if (status === 400 && err.detail) {
+      say('The board refused it: ' + err.detail, 'err');
+    } else if (!navigator.onLine) {
+      say('You look offline. Reconnect and send it again.', 'err');
+    } else {
+      say('Could not send it just now. Check your connection and try again.', 'err');
+    }
   } finally {
     btn.disabled = false;
   }
