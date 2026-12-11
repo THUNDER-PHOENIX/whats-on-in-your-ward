@@ -135,7 +135,9 @@ button.primary:disabled{opacity:.6;transform:none;box-shadow:none;cursor:progres
 }
 
 /* ---- top bar + in-site admin ---- */
-.topbar{display:flex;justify-content:flex-end;margin:0 0 6px}
+.topbar{display:flex;justify-content:flex-end;align-items:center;gap:20px;flex-wrap:wrap;margin:0 0 6px}
+.topbar .linkish{white-space:nowrap}
+.topbar #openAdmin{padding-left:20px;border-left:1px solid var(--line)}
 #admin{padding-top:4px}
 .admin-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 10px}
 .admin-head h2{margin:0;font-size:1.5rem}
@@ -153,10 +155,17 @@ button.primary:disabled{opacity:.6;transform:none;box-shadow:none;cursor:progres
 #aMsg.ok{color:#1fa38a}#aMsg.err{color:#e63e6d}
 
 /* ---- accounts ---- */
-.user-area{display:flex;gap:14px;align-items:center;font-size:.9rem}
+.user-area{display:flex;gap:16px;align-items:center;font-size:.9rem;flex-wrap:wrap}
 .user-area .who{font-weight:700;color:var(--ink);max-width:38vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #authDlg h2{margin:0 0 4px;font-size:1.3rem}
 #authMsg{font-weight:600;min-height:1.2em;margin:0}
 #authMsg.ok{color:#1fa38a}#authMsg.err{color:#e63e6d}
 .switch{margin:2px 0 0;font-size:.9rem}
 #mineList .ev{margin-bottom:14px}
+
+@media(max-width:520px){
+.topbar{gap:12px;font-size:.82rem}
+.topbar #openAdmin{padding-left:0;border-left:0}
+.user-area{gap:12px}
+.user-area .who{max-width:26vw}
+}
