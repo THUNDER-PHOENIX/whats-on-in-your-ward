@@ -28,6 +28,17 @@
       Authorization: 'Bearer ' + (token || CFG.supabaseAnonKey),
       'Content-Type': 'application/json',
     }),
+    // A token can go stale on a phone that has been asleep; try once to renew it.
+    refresh: async () => {
+      if (!client) return null;
+      try {
+        const { data, error } = await client.auth.refreshSession();
+        if (error || !data || !data.session) return null;
+        token = data.session.access_token;
+        user = data.session.user;
+        return token;
+      } catch { return null; }
+    },
   };
   window.BoardAuth = BoardAuth;
 
@@ -45,15 +56,20 @@
     m.className = kind || '';
   }
 
+  const displayName = () => {
+    const n = user && user.user_metadata && user.user_metadata.name;
+    return (n && String(n).trim()) || (user && user.email ? user.email.split('@')[0] : 'you');
+  };
+
   function renderHeader() {
     const box = $('#userArea');
     if (!box) return;
     if (!LIVE) { box.innerHTML = ''; return; }
     if (user) {
-      const label = user.email ? user.email.split('@')[0] : 'you';
-      box.innerHTML = `<span class="who">${esc(label)}</span>
+      box.innerHTML = `<button type="button" class="linkish who" id="nameBtn" title="Change your name">${esc(displayName())}</button>
         <button type="button" class="linkish" id="myBtn">My submissions</button>
         <button type="button" class="linkish" id="logoutBtn">Log out</button>`;
+      $('#nameBtn').onclick = () => openDialog('profile');
       $('#myBtn').onclick = () => showMine();
       $('#logoutBtn').onclick = async () => {
         await client.auth.signOut();
@@ -73,14 +89,25 @@
 
   function openDialog(m) {
     if (!LIVE) return;
-    mode = m === 'signup' ? 'signup' : 'login';
+    mode = m === 'profile' ? 'profile' : m === 'signup' ? 'signup' : 'login';
     const dlg = $('#authDlg');
     if (!dlg) return;
-    $('#authTitle').textContent = mode === 'signup' ? 'Create an account' : 'Log in';
-    $('#authSubmit').textContent = mode === 'signup' ? 'Sign up' : 'Log in';
+    const nameRow = $('#nameRow'), emailRow = $('#emailRow'), passRow = $('#passRow');
+    const showName = mode === 'signup' || mode === 'profile';
+    nameRow.hidden = !showName;
+    emailRow.hidden = mode === 'profile';
+    passRow.hidden = mode === 'profile';
+    nameRow.querySelector('input').disabled = !showName;
+    emailRow.querySelector('input').disabled = mode === 'profile';
+    passRow.querySelector('input').disabled = mode === 'profile';
+    nameRow.querySelector('input').required = mode === 'signup';
+    $('#authTitle').textContent = mode === 'profile' ? 'Your name' : mode === 'signup' ? 'Create an account' : 'Log in';
+    $('#authSubmit').textContent = mode === 'profile' ? 'Save' : mode === 'signup' ? 'Sign up' : 'Log in';
+    $('#authSwitch').hidden = mode === 'profile';
     $('#authSwitch').textContent = mode === 'signup' ? 'Already have an account? Log in' : 'New here? Create an account';
     $('#authForm [name=password]').setAttribute('autocomplete', mode === 'signup' ? 'new-password' : 'current-password');
     $('#authForm').reset();
+    if (mode === 'profile' && user) nameRow.querySelector('input').value = displayName();
     sayAuth('', '');
     dlg.showModal();
   }
@@ -90,11 +117,20 @@
     if (!client) return;
     const email = $('#authForm [name=email]').value.trim();
     const password = $('#authForm [name=password]').value;
+    const name = ($('#authForm [name=name]').value || '').trim();
     const btn = $('#authSubmit');
     btn.disabled = true;
     try {
+      if (mode === 'profile') {
+        const { data, error } = await client.auth.updateUser({ data: { name } });
+        if (error) throw error;
+        user = data.user || user;
+        $('#authDlg').close();
+        renderHeader();
+        return;
+      }
       if (mode === 'signup') {
-        const { data, error } = await client.auth.signUp({ email, password });
+        const { data, error } = await client.auth.signUp({ email, password, options: { data: { name } } });
         if (error) throw error;
         if (!data.session) {
           sayAuth('Account created. Check your email for the confirmation link, then log in.', 'ok');

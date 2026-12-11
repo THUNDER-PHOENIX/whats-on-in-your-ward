@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./styles.css?v=7">
+<link rel="stylesheet" href="./styles.css?v=8">
 </head>
 <body>
 <canvas id="fx" aria-hidden="true"></canvas>
@@ -92,15 +92,16 @@
   </form>
 </dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="./config.js?v=7"></script>
-<script src="./app.js?v=7" defer></script>
-<script src="./admin.js?v=7" defer></script>
-<script src="./auth.js?v=7" defer></script>
+<script src="./config.js?v=8"></script>
+<script src="./app.js?v=8" defer></script>
+<script src="./admin.js?v=8" defer></script>
+<script src="./auth.js?v=8" defer></script>
 <dialog id="authDlg">
   <form id="authForm">
     <h2 id="authTitle">Log in</h2>
-    <label>Email <input name="email" type="email" required autocomplete="email" maxlength="120"></label>
-    <label>Password <input name="password" type="password" required minlength="6" autocomplete="current-password" maxlength="72"></label>
+    <label id="nameRow" hidden>Your name <input name="name" maxlength="60" autocomplete="name"></label>
+    <label id="emailRow">Email <input name="email" type="email" required autocomplete="email" maxlength="120"></label>
+    <label id="passRow">Password <input name="password" type="password" required minlength="6" autocomplete="current-password" maxlength="72"></label>
     <p id="authMsg" role="status"></p>
     <div class="row">
       <button type="button" id="authClose">Close</button>

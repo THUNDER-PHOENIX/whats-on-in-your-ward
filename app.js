@@ -537,12 +537,18 @@ $('#f').onsubmit = async ev => {
   btn.disabled = true;
   try {
     if (LIVE) {
-      const authHead = window.BoardAuth && window.BoardAuth.headers ? window.BoardAuth.headers() : HEAD;
-      const res = await fetch(`${API}/events`, {
+      const payload = JSON.stringify({ ...e, status: 'pending', ...(me ? { user_id: me.id } : {}) });
+      const send = async () => fetch(`${API}/events`, {
         method: 'POST',
-        headers: { ...authHead, Prefer: 'return=minimal' },
-        body: JSON.stringify({ ...e, status: 'pending', ...(me ? { user_id: me.id } : {}) }),
+        headers: { ...(window.BoardAuth && window.BoardAuth.headers ? window.BoardAuth.headers() : HEAD), Prefer: 'return=minimal' },
+        body: payload,
       });
+      let res = await send();
+      // A phone that has been asleep can hold a stale token; renew and retry once.
+      if (res.status === 401 && me && window.BoardAuth && window.BoardAuth.refresh) {
+        const fresh = await window.BoardAuth.refresh();
+        if (fresh) res = await send();
+      }
       if (!res.ok) {
         const body = await res.text();
         const err = new Error(body || ('submit returned ' + res.status));
