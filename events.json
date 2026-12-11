@@ -1,0 +1,102 @@
+[
+  {
+    "title": "Festival of lights",
+    "category": "Festival",
+    "area": "Ward 5",
+    "venue": "Community ground",
+    "hour": 18,
+    "description": "Lamps, rangoli contest and food stalls for the whole neighbourhood.",
+    "organizer": "Ward 5 Residents Association",
+    "inDays": 2
+  },
+  {
+    "title": "Sunday farmers market",
+    "category": "Market",
+    "area": "Ward 2",
+    "venue": "Temple street",
+    "hour": 7,
+    "description": "Fresh produce and handmade goods from local growers.",
+    "organizer": "Ward 2 Traders Group",
+    "inDays": 3
+  },
+  {
+    "title": "Evening bhajan sandhya",
+    "category": "Religious",
+    "area": "Ward 3",
+    "venue": "Ganesha temple hall",
+    "hour": 19,
+    "description": "Open devotional singing. Everyone is welcome.",
+    "organizer": "Temple committee",
+    "inDays": 4
+  },
+  {
+    "title": "Blood donation camp at DBIT",
+    "category": "Civic",
+    "area": "DBIT campus",
+    "venue": "Library block",
+    "hour": 9,
+    "description": "Camp with the city blood bank. Open to the neighbourhood too.",
+    "organizer": "DBIT NSS unit",
+    "inDays": 4
+  },
+  {
+    "title": "DBIT techfest",
+    "category": "Festival",
+    "area": "DBIT campus",
+    "venue": "Main auditorium",
+    "hour": 10,
+    "description": "Project demos, robotics and coding contests. Visitors welcome.",
+    "organizer": "DBIT student council and CSE (AI and ML) association",
+    "inDays": 5
+  },
+  {
+    "title": "Ward committee meeting",
+    "category": "Civic",
+    "area": "Ward 5",
+    "venue": "Ward office",
+    "hour": 17,
+    "description": "Monthly open meeting on roads, water and waste collection.",
+    "organizer": "Ward office",
+    "inDays": 6
+  },
+  {
+    "title": "Club recruitment drive at DBIT",
+    "category": "Civic",
+    "area": "DBIT campus",
+    "venue": "Quadrangle",
+    "hour": 11,
+    "description": "Every club on campus sets up a stall for the day. Sign up for the ones you like.",
+    "organizer": "DBIT student clubs council",
+    "inDays": 7
+  },
+  {
+    "title": "Inter-department cricket, DBIT",
+    "category": "Sports",
+    "area": "DBIT campus",
+    "venue": "Sports ground",
+    "hour": 8,
+    "description": "Knockout matches between department teams. Spectators welcome.",
+    "organizer": "DBIT sports committee",
+    "inDays": 8
+  },
+  {
+    "title": "Inter-ward cricket cup",
+    "category": "Sports",
+    "area": "Ward 2",
+    "venue": "Municipal ground",
+    "hour": 8,
+    "description": "Knockout matches between ward teams. Spectators welcome.",
+    "organizer": "Youth sports club",
+    "inDays": 9
+  },
+  {
+    "title": "Cultural night at DBIT",
+    "category": "Cultural",
+    "area": "DBIT campus",
+    "venue": "Main auditorium",
+    "hour": 18,
+    "description": "Music, dance and drama from all departments. Open to the whole neighbourhood.",
+    "organizer": "DBIT cultural committee",
+    "inDays": 10
+  }
+]

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>What’s on in your ward</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<main>
+  <div class="bunting" id="bunting" aria-hidden="true"></div>
+  <h1><span style="--w:0">What’s</span> <span style="--w:1">on</span> <span style="--w:2">in</span> <span style="--w:3">your</span> <span style="--w:4">ward</span></h1>
+  <p class="lead">Festivals, markets, prayers, matches and meetings, all in one place.</p>
+  <p class="next" id="next"><span class="dot"></span><span id="nt"></span></p>
+
+  <div class="bar">
+    <input id="q" type="search" placeholder="Search events" aria-label="Search events">
+    <select id="cat" aria-label="Category">
+      <option value="">All categories</option>
+      <option>Festival</option><option>Cultural</option><option>Religious</option>
+      <option>Sports</option><option>Market</option><option>Civic</option>
+    </select>
+    <select id="area" aria-label="Area"><option value="">All areas</option></select>
+  </div>
+  <button class="add" id="open">Add your event</button>
+
+  <p class="count" id="count" aria-live="polite"></p>
+
+  <div id="list" aria-live="polite"></div>
+</main>
+
+<dialog id="dlg">
+  <form id="f">
+    <label>Event title <input name="title" required maxlength="120"></label>
+    <label>Category
+      <select name="category" required>
+        <option>Festival</option><option>Cultural</option><option>Religious</option>
+        <option>Sports</option><option>Market</option><option>Civic</option>
+      </select>
+    </label>
+    <label>Area or ward <input name="area" required maxlength="60"></label>
+    <label>Venue <input name="venue" maxlength="120"></label>
+    <label>Starts <input name="starts_at" type="datetime-local" required></label>
+    <label>Details <textarea name="description" rows="3" maxlength="600"></textarea></label>
+    <label>Organiser <input name="organizer" maxlength="80"></label>
+    <label>Contact phone or email <input name="contact" maxlength="80"></label>
+    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p id="msg" role="status"></p>
+    <div class="row">
+      <button type="button" id="close">Close</button>
+      <button class="primary" type="submit">Send for approval</button>
+    </div>
+  </form>
+</dialog>
+<script src="./config.js"></script>
+<script src="./app.js" defer></script>
+</body>
+</html>
