@@ -139,6 +139,17 @@ function wrapText(g, text, x, y, maxW, lh) {
   return y + out;
 }
 
+function wrapChars(g, text, x, y, maxW, lh) {
+  let line = '', out = 0;
+  for (const ch of String(text)) {
+    const test = line + ch;
+    if (g.measureText(test).width > maxW && line) { g.fillText(line, x, y + out); out += lh; line = ch; }
+    else line = test;
+  }
+  if (line) { g.fillText(line, x, y + out); out += lh; }
+  return y + out;
+}
+
 function posterCanvas(e) {
   const W = 1080, H = 1350;
   const c = document.createElement('canvas');
@@ -202,8 +213,8 @@ function posterCanvas(e) {
   g.fill();
   g.fillStyle = muted; g.font = '600 28px system-ui, sans-serif';
   g.fillText('All the details and directions:', 112, fy + 52);
-  g.fillStyle = ink; g.font = '600 30px ui-monospace, monospace';
-  wrapText(g, shareUrl(e), 112, fy + 96, W - 224, 34);
+  g.fillStyle = ink; g.font = '600 28px ui-monospace, monospace';
+  wrapChars(g, shareUrl(e), 112, fy + 94, W - 224, 34);
 
   g.fillStyle = muted; g.font = '600 28px system-ui, sans-serif';
   g.fillText('What\u2019s on in your ward', 80, H - 60);
